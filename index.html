@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Morris Mo (莫江钊) — Full-Stack &amp; AI Engineering Portfolio</title>
+<meta name="description" content="莫江钊 (Morris Mo) — 全栈开发工程师 · AI 应用与工程化。深耕跨境电商供应链数字化、会员增长中台、MCP 安全网关、高并发性能治理与多智能体研发基建。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231340a8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial Black,sans-serif' font-weight='900' font-size='36'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/inter-tight-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/caveat-brush-latin.woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/anton-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/caveat-brush-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/inter-tight-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@property --mt { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --m0 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mb { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --ms { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:root {
+  --green-900: #0a2463;
+  --green-800: #1340a8;
+  --green-700: #1d58d8;
+  --green-600: #2b73ff;
+  --mint: #d6eaff;
+  --mint-bright: #4dc8ff;
+  --ink: #0b1324;
+  --n: 1px;
+  --glide: 1.6s;
+  --mbs: 1;
+  --th: 180px;
+  --font-sans: 'Inter Tight', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--green-900);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  touch-action: none;
+}
+
+button, a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.js .pre { opacity: 0; }
+
+/* ==================== STAGE & SCENE FRAME ==================== */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0c2f8a 0%, #1c60db 46%, #9cd4ff 100%);
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1240ad 0%, #1d5fd6 54%, #448ef5 80%, #9fd4ff 100%);
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(.65,0,.35,1);
+  pointer-events: none;
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 810px;
+  transform-origin: 0 0;
+  will-change: transform;
+  --m0: 0px;
+  --mt: 0px;
+  --mb: 0px;
+  --ms: 0px;
+  transition:
+    --m0 var(--glide) cubic-bezier(.65,0,.35,1),
+    --mt var(--glide) cubic-bezier(.65,0,.35,1),
+    --mb var(--glide) cubic-bezier(.65,0,.35,1),
+    --ms var(--glide) cubic-bezier(.65,0,.35,1);
+}
+
+.frame.glide {
+  transition:
+    transform var(--glide) cubic-bezier(.65,0,.35,1),
+    --m0 var(--glide) cubic-bezier(.65,0,.35,1),
+    --mt var(--glide) cubic-bezier(.65,0,.35,1),
+    --mb var(--glide) cubic-bezier(.65,0,.35,1),
+    --ms var(--glide) cubic-bezier(.65,0,.35,1);
+}
+
+.frame.d-fade.m-case {
+  --m0: 0px;
+  --mt: 110px;
+  --mb: 60px;
+  --ms: 170px;
+}
+
+.frame.m-fade {
+  --m0: 0px;
+  --mt: 190px;
+  --mb: 0px;
+  --ms: 140px;
+}
+
+.frame.m-fade.m-case {
+  --m0: 48px;
+  --mt: 40px;
+  --mb: 70px;
+  --ms: 140px;
+}
+
+.plate, .cut, .caseplate, .trans {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+
+.plate, .cut {
+  left: 0;
+  top: -73.125px;
+  width: 1440px;
+  height: 956.25px;
+}
+
+.plate {
+  --o: 73.125px;
+  --ob: 73.125px;
+  z-index: 1;
+}
+.cut {
+  z-index: 4;
+}
+
+.trans {
+  inset: 0;
+  width: 1440px;
+  height: 810px;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 6;
+  --o: 0px;
+  --ob: 0px;
+}
+
+.caseplate {
+  left: 0;
+  top: -105.47px;
+  width: 1440px;
+  height: 956.25px;
+  opacity: 0;
+  z-index: 7;
+  --o: 105.47px;
+  --ob: 40.78px;
+}
+
+.plate, .trans, .caseplate {
+  -webkit-mask-image:
+    linear-gradient(180deg,
+      transparent calc(var(--o, 0px) + var(--m0)),
+      rgba(0,0,0,.35) calc(var(--o, 0px) + var(--m0) + var(--mt) * .37),
+      #000 calc(var(--o, 0px) + var(--m0) + var(--mt)),
+      #000 calc(100% - var(--ob, 0px) - var(--mb)),
+      transparent calc(100% - var(--ob, 0px))),
+    linear-gradient(90deg, transparent 0, #000 var(--ms), #000 calc(100% - var(--ms)), transparent 100%);
+  mask-image:
+    linear-gradient(180deg,
+      transparent calc(var(--o, 0px) + var(--m0)),
+      rgba(0,0,0,.35) calc(var(--o, 0px) + var(--m0) + var(--mt) * .37),
+      #000 calc(var(--o, 0px) + var(--m0) + var(--mt)),
+      #000 calc(100% - var(--ob, 0px) - var(--mb)),
+      transparent calc(100% - var(--ob, 0px))),
+    linear-gradient(90deg, transparent 0, #000 var(--ms), #000 calc(100% - var(--ms)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ==================== HERO ELEMENTS ==================== */
+svg.wm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 260px;
+  overflow: visible;
+  z-index: 3;
+  pointer-events: none;
+}
+
+svg.wm text, svg.m-wm text {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-size: 268px;
+  letter-spacing: -6px;
+}
+
+.script {
+  position: absolute;
+  top: 148px;
+  left: 88px;
+  z-index: 6;
+  font-family: 'Caveat Brush', cursive;
+  font-size: 76px;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: -0.5px;
+  transform: rotate(-8deg);
+  transform-origin: 0 50%;
+  text-shadow: 0 2px 14px rgba(0,0,0,.22);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Lanyard Badge */
+.badge {
+  position: absolute;
+  left: 986px;
+  top: -165px;
+  width: 582px;
+  height: 1030px;
+  transform-origin: 288px 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.badge > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.badge .card {
+  position: absolute;
+  left: 172px;
+  top: 536px;
+  width: 238px;
+  height: 392px;
+  padding: 20px 16px 0 16px;
+  color: #141615;
+  font-family: var(--font-sans);
+}
+
+.badge .card h4 {
+  font-size: 28px;
+  line-height: 0.94;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+}
+
+.badge .card .yr {
+  position: absolute;
+  right: 16px;
+  top: 58px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge .card .role {
+  margin-top: 12px;
+  padding-top: 5px;
+  border-top: 1px solid #222;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.badge .card .ph {
+  width: 92px;
+  height: 112px;
+  margin: 12px auto;
+  border-radius: 6px;
+  background-color: #dce5f0;
+  background-size: 471px 313px;
+  background-position: -212px -16px;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge .card .ph.custom-avatar {
+  background-size: cover;
+  background-position: center top;
+}
+
+.badge .card .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 6px 0 3px;
+  border-bottom: 1.5px dotted #333;
+}
+
+.badge .card .row span {
+  opacity: 0.68;
+  flex-shrink: 0;
+}
+
+.badge .card .row b {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge .hit {
+  position: absolute;
+  left: 160px;
+  top: 470px;
+  width: 262px;
+  height: 440px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ==================== LAPTOP INTERACTIVE SCREEN ==================== */
+.screen {
+  position: absolute;
+  left: 272.8px;
+  top: 102.7px;
+  width: 894.4px;
+  height: 604.7px;
+  border-radius: 4px;
+  background: #081220;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(195, 220, 248, 0.16);
+}
+
+body.is-case .screen {
+  pointer-events: auto;
+}
+
+/* Glass reflection sheen */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 38%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.screen .flash {
+  position: absolute;
+  inset: 0;
+  background: #e6f2ff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.case-slides {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(77, 200, 255, 0.30), transparent 48%),
+    radial-gradient(circle at 12% 92%, rgba(28, 96, 224, 0.48), transparent 56%),
+    linear-gradient(180deg, #081c44 0%, #0e2d68 100%);
+}
+
+/* Subtle engineering dot grid inside screen */
+.case-slides::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(195, 220, 248, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.case-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  color: #edf4fc;
+}
+
+.case-slide.active {
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Screen Top Window Chrome */
+.sc-bar {
+  height: 36px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  background: rgba(6, 20, 50, 0.84);
+  border-bottom: 1px solid rgba(155, 212, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.sc-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sc-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: block;
+  background: rgba(195, 226, 255, 0.28);
+}
+
+.sc-dots i:first-child { background: #4dc8ff; }
+
+.sc-path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(195, 220, 248, 0.72);
+  letter-spacing: 0.02em;
+}
+
+.sc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(111, 184, 255, 0.13);
+  border: 1px solid rgba(111, 184, 255, 0.30);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mint-bright);
+  letter-spacing: 0.04em;
+}
+
+.sc-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint-bright);
+  box-shadow: 0 0 8px var(--mint-bright);
+}
+
+/* Screen Body */
+.sc-body {
+  flex: 1;
+  padding: 14px 22px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow: hidden;
+}
+
+.sc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 190px; /* Safe zone for overlapping top-right punched ticket */
+}
+
+.sc-head-left {
+  min-width: 0;
+}
+
+.sc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--mint-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.sc-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-sub {
+  margin-top: 3px;
+  font-size: 12.2px;
+  line-height: 1.42;
+  color: rgba(220, 230, 240, 0.76);
+}
+
+.sc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 1px;
+}
+
+.sc-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(219, 228, 238, 0.14);
+  color: #d5e0ec;
+  white-space: nowrap;
+}
+
+/* 4 KPI Cards */
+.sc-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.sc-kpi {
+  background: rgba(18, 52, 114, 0.72);
+  border: 1px solid rgba(130, 206, 255, 0.24);
+  border-radius: 7px;
+  padding: 9px 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-kpi::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mint-bright), transparent);
+  opacity: 0.65;
+}
+
+.sc-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mint-bright);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.sc-kpi-label {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sc-kpi-note {
+  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(208, 219, 232, 0.62);
+  line-height: 1.28;
+}
+
+/* Main Split Grid inside Laptop */
+.sc-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.22fr 0.98fr;
+  gap: 11px;
+  min-height: 0;
+}
+
+.sc-panel {
+  background: rgba(12, 37, 84, 0.74);
+  border: 1px solid rgba(130, 206, 255, 0.20);
+  border-radius: 7px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sc-panel-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(77, 200, 255, 0.96);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sc-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-highlights li {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.44;
+  color: rgba(226, 234, 243, 0.9);
+}
+
+.sc-highlights li .idx {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green-900);
+  background: var(--mint-bright);
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sc-highlights li strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Right Architecture / Benchmark Visual Panel */
+.sc-viz {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 0;
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(219, 228, 238, 0.12);
+}
+
+.flow-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(111, 184, 255, 0.16);
+  color: var(--mint-bright);
+  flex-shrink: 0;
+  min-width: 54px;
+  text-align: center;
+}
+
+.flow-text {
+  font-size: 11.4px;
+  line-height: 1.28;
+  color: #eaf2fb;
+}
+
+.flow-text small {
+  display: block;
+  font-size: 9.8px;
+  color: rgba(195, 220, 248, 0.64);
+  margin-top: 1px;
+}
+
+.flow-arrow {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(111, 184, 255, 0.58);
+  line-height: 0.6;
+  margin: -2px 0;
+}
+
+/* Benchmark Comparison Bars */
+.bench-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(219, 228, 238, 0.12);
+}
+
+.bench-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.bench-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bench-top em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  color: var(--mint-bright);
+}
+
+.bench-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bench-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 56px;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(208, 219, 232, 0.62);
+}
+
+.bench-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bench-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.bench-fill.before { background: rgba(255, 255, 255, 0.28); }
+.bench-fill.after { background: linear-gradient(90deg, #2b8aff, #7ce2ff); }
+
+/* Screen Bottom Mini Dock */
+.sc-foot {
+  height: 44px;
+  padding: 0 20px;
+  background: rgba(6, 20, 50, 0.88);
+  border-top: 1px solid rgba(155, 212, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.sc-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 4px;
+  color: rgba(208, 219, 232, 0.6);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  transition: all .2s ease;
+}
+
+.sc-tab:hover {
+  color: #fff;
+  background: rgba(219, 228, 238, 0.12);
+}
+
+.sc-tab.active {
+  color: var(--green-900);
+  background: var(--mint-bright);
+  border-color: var(--mint-bright);
+}
+
+.sc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-action-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(219, 228, 238, 0.24);
+  color: var(--mint);
+  background: rgba(219, 228, 238, 0.07);
+  transition: all .2s ease;
+}
+
+.sc-action-btn:hover {
+  background: var(--mint);
+  color: var(--green-900);
+}
+
+/* ==================== VIEWPORT-PINNED UI ==================== */
+.ui {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tag {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(37 * var(--n));
+  padding: 0 calc(18 * var(--n));
+  background: #fff;
+  color: var(--ink);
+  font-size: calc(16.5 * var(--n));
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: auto;
+  box-shadow:
+    0 calc(3 * var(--n)) 0 rgba(0,0,0,.18),
+    0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0,0,0,.18);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1), background .2s ease;
+}
+
+.tag:hover {
+  transform: translateY(calc(-2 * var(--n))) rotate(-1.5deg);
+  box-shadow:
+    0 calc(5 * var(--n)) 0 rgba(0,0,0,.22),
+    0 calc(10 * var(--n)) calc(18 * var(--n)) rgba(0,0,0,.2);
+}
+
+.tag:active {
+  transform: translateY(calc(1 * var(--n)));
+  box-shadow: 0 calc(1 * var(--n)) 0 rgba(0,0,0,.18);
+}
+
+.tag.is-active {
+  background: var(--mint);
+}
+
+.t1 { left: calc(30 * var(--n)); top: calc(7 * var(--n)); }
+.t2 { left: calc(215 * var(--n)); top: calc(7 * var(--n)); }
+.t3 { right: calc(218 * var(--n)); top: calc(7 * var(--n)); }
+.t4 { right: calc(32 * var(--n)); top: calc(7 * var(--n)); }
+
+/* Centre Logo (Case mode) */
+.logo {
+  position: fixed;
+  left: 50%;
+  top: calc(14 * var(--n));
+  transform: translateX(-50%);
+  font-size: calc(19 * var(--n));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+  white-space: nowrap;
+}
+
+body.is-case .logo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scroll Hint */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22 * var(--n));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--n));
+  font-size: calc(12 * var(--n));
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hint .line {
+  width: calc(1.5 * var(--n));
+  height: calc(22 * var(--n));
+  background: rgba(255,255,255,.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.hint .line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: #fff;
+  animation: drip 1.6s cubic-bezier(.6,0,.4,1) infinite;
+}
+
+@keyframes drip {
+  to { top: 100%; }
+}
+
+body.is-case .hint,
+body.busy .hint {
+  visibility: hidden;
+}
+
+/* ==================== CASE UI: TICKET, DESC, PREV/NEXT ==================== */
+.ticket {
+  position: fixed;
+  right: calc(32 * var(--n));
+  top: calc(98 * var(--n));
+  width: calc(348 * var(--n));
+  min-height: calc(182 * var(--n));
+  background: #fff;
+  color: var(--ink);
+  border-radius: calc(3 * var(--n));
+  box-shadow: 0 calc(18 * var(--n)) calc(40 * var(--n)) rgba(0,0,0,.28);
+  padding: calc(26 * var(--n)) calc(34 * var(--n)) calc(18 * var(--n)) calc(44 * var(--n));
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-case .ticket {
+  pointer-events: auto;
+}
+
+.ticket .hole {
+  position: absolute;
+  width: calc(21 * var(--n));
+  height: calc(21 * var(--n));
+  border-radius: 50%;
+  background: var(--green-800);
+  box-shadow: inset 0 calc(2 * var(--n)) calc(3 * var(--n)) rgba(0,0,0,.35);
+}
+
+.ticket .h-tl { left: calc(12 * var(--n)); top: calc(12 * var(--n)); }
+.ticket .h-tr { right: calc(12 * var(--n)); top: calc(12 * var(--n)); }
+.ticket .h-bl { left: calc(12 * var(--n)); bottom: calc(12 * var(--n)); }
+.ticket .h-br { right: calc(12 * var(--n)); bottom: calc(12 * var(--n)); }
+
+.ticket h2 {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: calc(40 * var(--n));
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.ticket .rows {
+  margin-top: calc(10 * var(--n));
+}
+
+.ticket .rows div {
+  text-align: right;
+  font-size: calc(12 * var(--n));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: calc(4 * var(--n)) 0 calc(3 * var(--n));
+  border-bottom: 1.5px dotted #2a2a2a;
+  color: #171a18;
+}
+
+/* Hard guard: hero elements must never ghost behind caseplate edge-fades in case mode */
+body.is-case svg.wm,
+body.is-case .script,
+body.is-case .badge,
+body.is-case svg.m-wm,
+body.is-case .m-script,
+body.is-case .m-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Description (Left) */
+.desc {
+  position: fixed;
+  left: calc(26 * var(--n));
+  top: calc(312 * var(--n));
+  width: calc(164 * var(--n));
+  pointer-events: none;
+}
+
+.desc > * { opacity: 0; }
+
+.desc .k {
+  font-family: var(--font-mono);
+  font-size: calc(15 * var(--n));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mint);
+}
+
+.desc p {
+  margin-top: calc(12 * var(--n));
+  font-size: calc(13.8 * var(--n));
+  line-height: 1.46;
+  font-weight: 500;
+  color: rgba(255,255,255,.92);
+}
+
+.desc .num {
+  margin-top: calc(20 * var(--n));
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--n));
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: rgba(255,255,255,.72);
+}
+
+/* Prev / Next Buttons */
+.nav-case {
+  position: fixed;
+  bottom: calc(144 * var(--n));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(9 * var(--n));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+body.is-case .nav-case {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-case.prev { left: calc(88 * var(--n)); }
+.nav-case.next { right: calc(88 * var(--n)); }
+
+.nav-case .c {
+  width: calc(50 * var(--n));
+  height: calc(50 * var(--n));
+  border-radius: 50%;
+  border: 1.6px solid rgba(12, 44, 122, 0.65);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 calc(6 * var(--n)) calc(18 * var(--n)) rgba(10, 36, 99, 0.16);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s ease;
+}
+
+.nav-case .c svg {
+  width: calc(24 * var(--n));
+  height: calc(24 * var(--n));
+  stroke: var(--green-800);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-case.next .c {
+  background: var(--green-800);
+  border-color: var(--green-800);
+  box-shadow: 0 calc(8 * var(--n)) calc(22 * var(--n)) rgba(10, 36, 99, 0.30);
+}
+
+.nav-case.next .c svg {
+  stroke: #fff;
+}
+
+.nav-case:hover .c {
+  transform: scale(1.08);
+}
+
+.nav-case.next:hover .c {
+  background: var(--green-700);
+  border-color: var(--green-700);
+}
+
+.nav-case span {
+  font-size: calc(15 * var(--n));
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  color: var(--green-900);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
+}
+
+body.is-case .nav-case.prev.dim {
+  opacity: 0.55;
+}
+
+/* ==================== MOBILE-ONLY CLONES ==================== */
+.m-only { display: none; }
+
+.m-detail-pill {
+  display: none;
+}
+
+/* ==================== MODALS (RESUME & CONTACT) ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(7, 17, 31, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.paper-modal {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: min(86vh, 840px);
+  background: #f6f8fa;
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 28px 70px rgba(0,0,0,.48), 0 6px 0 rgba(14, 17, 22, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.98);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1);
+  user-select: text;
+  touch-action: pan-y;
+}
+
+.modal-backdrop.open .paper-modal {
+  transform: translateY(0) scale(1);
+}
+
+.paper-modal.compact {
+  width: min(460px, 100%);
+}
+
+.pm-head {
+  padding: 22px 28px 18px;
+  background: #fff;
+  border-bottom: 1.5px dotted #2a3340;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.pm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #466685;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pm-title {
+  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.pm-subtitle {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: #4a5564;
+  line-height: 1.5;
+}
+
+.pm-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-900);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.pm-close:hover {
+  transform: rotate(90deg);
+  background: var(--green-700);
+}
+
+.pm-body {
+  padding: 22px 28px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.pm-stat {
+  background: #fff;
+  border: 1px solid #d6dde6;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.pm-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--green-800);
+  line-height: 1.1;
+}
+
+.pm-stat span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #505b6b;
+  font-weight: 600;
+}
+
+.pm-sec-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-800);
+  padding-bottom: 6px;
+  border-bottom: 1.5px dotted #9aa8b8;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.skill-card {
+  background: #fff;
+  border: 1px solid #d6dde6;
+  border-radius: 6px;
+  padding: 13px 15px;
+}
+
+.skill-card h5 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green-900);
+  margin-bottom: 5px;
+}
+
+.skill-card p {
+  font-size: 12.6px;
+  line-height: 1.55;
+  color: #364150;
+}
+
+.exp-box {
+  background: #fff;
+  border: 1px solid #d6dde6;
+  border-left: 4px solid var(--green-800);
+  border-radius: 6px;
+  padding: 15px 18px;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.exp-top h5 { font-size: 15px; font-weight: 800; color: var(--ink); }
+.exp-top span { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #466685; }
+
+.exp-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #313b48;
+}
+
+/* Contact Card Style */
+.contact-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e1f0ff;
+  color: #103ea3;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.contact-badge-pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1e6eff;
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1.5px dotted #2f3a48;
+}
+
+.contact-row .lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #5b6675;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-row .val {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.copy-btn {
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: var(--green-900);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background .2s ease;
+}
+
+.copy-btn:hover { background: var(--green-700); }
+
+.contact-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  border-radius: 4px;
+  background: var(--green-900);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.btn-solid:hover { background: var(--green-700); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  border-radius: 4px;
+  border: 1.5px solid var(--green-900);
+  color: var(--green-900);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.btn-outline:hover { background: #e8eff7; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px);
+  z-index: 90;
+  background: #fff;
+  color: var(--green-900);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.22), 0 12px 26px rgba(0,0,0,.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==================== SMALL SCREENS (<= 820px) ==================== */
+@media (max-width: 820px) {
+  .stage {
+    background: #0f47b8;
+  }
+
+  .stage.m-case::before {
+    opacity: 1;
+  }
+
+  .frame svg.wm,
+  .frame .script,
+  .frame .badge {
+    display: none;
+  }
+
+  .m-only { display: block; }
+
+  .tag {
+    font-size: 13px;
+    height: 30px;
+    padding: 0 12px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 5px 12px rgba(0,0,0,.18);
+  }
+
+  .t1 { left: 12px; top: 12px; right: auto; }
+  .t2 { right: 12px; top: 12px; left: auto; }
+  .t3 { left: 12px; top: calc(12px + 44 * var(--n)); right: auto; }
+  .t4 { right: 12px; top: calc(12px + 44 * var(--n)); left: auto; }
+
+  body.is-case .t3,
+  body.is-case .t4 {
+    visibility: hidden;
+  }
+
+  .logo { display: none; }
+
+  svg.m-wm {
+    position: fixed;
+    left: 3vw;
+    width: 94vw;
+    top: calc(12px + 96 * var(--n));
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .m-script {
+    position: fixed;
+    left: 6vw;
+    top: calc(12px + 96 * var(--n) + 14vw);
+    font-family: 'Caveat Brush', cursive;
+    font-size: 11.5vw;
+    line-height: 1;
+    color: #fff;
+    transform: rotate(-7deg);
+    transform-origin: 0 50%;
+    text-shadow: 0 2px 10px rgba(0,0,0,.22);
+    pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
+  }
+
+  .m-badge {
+    position: fixed;
+    right: 2vw;
+    top: calc(12px + 96 * var(--n) + 9vw);
+    width: 27vw;
+    height: calc(27vw * 1030 / 582);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .m-badge .badge {
+    display: block;
+    left: 0;
+    top: 0;
+    transform: translate(calc(-288px + 13.5vw), 0) scale(var(--mbs));
+    transform-origin: 288px 0;
+  }
+
+  .hint {
+    bottom: 18px;
+    font-size: 11px;
+    gap: 6px;
+    text-shadow: 0 1px 8px rgba(0,0,0,.55);
+  }
+
+  .hint .line {
+    width: 1.5px;
+    height: 18px;
+  }
+
+  .ticket {
+    left: 50%;
+    right: auto;
+    top: 58px;
+    width: min(88vw, 360px);
+    min-height: 0;
+    margin-left: calc(min(88vw, 360px) / -2);
+    padding: 18px 34px 16px 34px;
+    border-radius: 3px;
+  }
+
+  .ticket .hole {
+    width: 15px;
+    height: 15px;
+  }
+  .ticket .h-tl { left: 10px; top: 10px; }
+  .ticket .h-tr { right: 10px; top: 10px; }
+  .ticket .h-bl { left: 10px; bottom: 10px; }
+  .ticket .h-br { right: 10px; bottom: 10px; }
+
+  .ticket h2 {
+    font-size: 32px;
+  }
+
+  .ticket .rows { margin-top: 6px; padding-bottom: 4px; }
+  .ticket .rows div {
+    font-size: 11px;
+    padding: 3px 0 3px;
+  }
+
+  .desc {
+    left: 50%;
+    top: calc(58px + var(--th) + 14px);
+    width: min(86vw, 360px);
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  .desc .k { font-size: 14px; }
+  .desc p { margin-top: 6px; font-size: 13px; line-height: 1.44; }
+  .desc .num { display: none; }
+
+  .nav-case {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .nav-case.prev { left: 6vw; }
+  .nav-case.next { right: 6vw; flex-direction: row-reverse; }
+
+  .nav-case .c {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-case .c svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-case span {
+    display: none;
+  }
+
+  body.is-case .m-detail-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh + 3px);
+    transform: translateX(-50%);
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--green-900);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 3px 0 rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.24);
+    pointer-events: auto;
+    z-index: 25;
+    white-space: nowrap;
+  }
+
+  .pm-stats { grid-template-columns: repeat(2, 1fr); }
+  .skill-grid { grid-template-columns: 1fr; }
+  .contact-cta-row { grid-template-columns: 1fr; }
+  .pm-head { padding: 18px 20px 14px; }
+  .pm-body { padding: 16px 20px 22px; }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="frame" id="frame">
+    <img class="plate" id="plate" alt="Studio Hero Background" decoding="async">
+
+    <svg class="wm pre" id="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="wmGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="0.5" stop-color="#eef6ff" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#9fd4ff" stop-opacity="0.38"/>
+        </linearGradient>
+      </defs>
+      <text id="wmText" x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmGrad)">MORRIS MO</text>
+    </svg>
+
+    <img class="cut" id="cut" alt="Portrait Cutout" decoding="async">
+
+    <div class="badge pre" id="badge">
+      <img id="badgeImg" alt="Lanyard ID Badge" decoding="async">
+      <div class="card">
+        <h4>ENGINEER<br>CARD</h4>
+        <div class="yr" id="badgeYear">2026</div>
+        <div class="role" id="badgeRole">FULL-STACK // AI ENGINEERING</div>
+        <div class="ph" id="badgePhoto"></div>
+        <div class="row"><span>NAME</span><b id="badgeName">莫江钊 · MORRIS</b></div>
+        <div class="row"><span>FOCUS</span><b id="badgeFocus">FULL-STACK · AI</b></div>
+        <div class="row"><span>TRACK</span><b id="badgeTrack">1,550+ COMMITS</b></div>
+        <div class="row"><span>EMAIL</span><b id="badgeEmail">hi@morris-mo.dev</b></div>
+      </div>
+      <div class="hit" id="badgeHit" title="点击查看联系方式 / Click to contact"></div>
+    </div>
+
+    <div class="script pre" id="script">full-stack · ai eng</div>
+
+    <video class="trans" id="trans" muted playsinline preload="auto" crossorigin="anonymous"></video>
+    <img class="caseplate" id="caseplate" alt="Laptop Display Frame" decoding="async">
+
+    <div class="screen" id="screen">
+      <div class="case-slides" id="caseSlides"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fixed Viewport UI -->
+<div class="ui">
+  <button class="tag t1 pre" id="btnOverview" type="button">overview</button>
+  <button class="tag t2 pre" id="btnProjects" type="button">projects</button>
+  <a class="tag t3 pre" id="btnResume" href="#resume">resume</a>
+  <a class="tag t4 pre" id="btnContact" href="#contact">contact me</a>
+
+  <button class="logo" id="btnLogo" type="button">MORRIS MO</button>
+
+  <!-- Mobile Hero Copies -->
+  <svg class="m-only m-wm pre" id="mWm" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="mWmGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="0.5" stop-color="#eef6ff" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="#9fd4ff" stop-opacity="0.4"/>
+      </linearGradient>
+    </defs>
+    <text id="mWmText" x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mWmGrad)">MORRIS MO</text>
+  </svg>
+  <div class="m-only m-script pre" id="mScript">full-stack · ai eng</div>
+  <div class="m-only m-badge pre" id="mBadge"></div>
+
+  <div class="hint pre" id="hint">
+    <div class="line"></div>
+    <span>scroll into the work</span>
+  </div>
+
+  <!-- Case UI -->
+  <div class="ticket" id="ticket">
+    <i class="hole h-tl"></i>
+    <i class="hole h-tr"></i>
+    <i class="hole h-bl"></i>
+    <i class="hole h-br"></i>
+    <h2 id="tkTitle">LION PLATFORM</h2>
+    <div class="rows">
+      <div id="tkR1">凡狮会会员运营中台</div>
+      <div id="tkR2">单人全责 · 1,550+ 提交</div>
+      <div id="tkR3">2024.02 – 至今</div>
+    </div>
+  </div>
+
+  <div class="desc" id="desc">
+    <div class="k" id="descKey">// 01 凡狮会中台</div>
+    <p id="descText">— 单人近三年全权支撑的多端会员增长与智能化运营中台，零停机交付 278 次生产发布。</p>
+    <div class="num" id="descNum">01 / 06</div>
+  </div>
+
+  <button class="nav-case prev" id="btnPrev" type="button" aria-label="Previous case">
+    <div class="c">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </div>
+    <span>previous <br>case</span>
+  </button>
+
+  <button class="m-detail-pill" id="btnMobileDetail" type="button">01/06 · 项目详情</button>
+
+  <button class="nav-case next" id="btnNext" type="button" aria-label="Next case">
+    <div class="c">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <span>next <br>case</span>
+  </button>
+</div>
+
+<!-- Mobile Case Detail Modal -->
+<div class="modal-backdrop" id="caseDetailModal" role="dialog" aria-modal="true" aria-labelledby="caseDetailTitle">
+  <div class="paper-modal">
+    <div class="pm-head">
+      <div>
+        <div class="pm-eyebrow" id="caseDetailEyebrow">PROJECT CASE</div>
+        <h3 class="pm-title" id="caseDetailTitle">项目详情</h3>
+        <p class="pm-subtitle" id="caseDetailSub"></p>
+      </div>
+      <button class="pm-close" type="button" data-close aria-label="关闭">&times;</button>
+    </div>
+    <div class="pm-body" id="caseDetailBody"></div>
+  </div>
+</div>
+
+<!-- Resume Modal -->
+<div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+  <div class="paper-modal">
+    <div class="pm-head">
+      <div>
+        <div class="pm-eyebrow">CURRICULUM VITAE // ENGINEERING PROFILE</div>
+        <h3 class="pm-title" id="resumeModalTitle">莫江钊 · Morris Mo</h3>
+        <p class="pm-subtitle">全栈开发工程师 · AI 应用与工程化 — 深耕跨境电商供应链数字化与会员运营增长，具备 Java + Python + TypeScript + Kotlin 跨端全栈与生产级零停机交付能力。</p>
+      </div>
+      <button class="pm-close" type="button" data-close aria-label="关闭">&times;</button>
+    </div>
+    <div class="pm-body" id="resumeBody"></div>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="paper-modal compact">
+    <div class="pm-head">
+      <div>
+        <div class="pm-eyebrow">ENGINEER CARD // DIRECT CONTACT</div>
+        <h3 class="pm-title" id="contactModalTitle">联系莫江钊 (Morris)</h3>
+        <p class="pm-subtitle">欢迎全栈架构、AI 应用工程化、MCP/Agent 研发相关岗位与技术交流。</p>
+      </div>
+      <button class="pm-close" type="button" data-close aria-label="关闭">&times;</button>
+    </div>
+    <div class="pm-body" id="contactBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  /* =====================================================================
+   * 1. SITE CONFIGURATION（日后修改联系方式、替换素材/视频只需改这里）
+   * ===================================================================== */
+  const SITE_CONFIG = {
+    brand: {
+      wordmark: 'MORRIS MO',
+      handwriting: 'full-stack · ai eng',
+      cnName: '莫江钊',
+      enName: 'Morris Mo',
+      year: '2026',
+      roleBadge: 'FULL-STACK // AI ENGINEERING',
+      focusBadge: 'FULL-STACK · AI',
+      trackBadge: '1,550+ COMMITS',
+      statusText: 'OPEN TO WORK · 全栈 / AI 工程化',
+      location: '北京市朝阳区（可沟通远程/异地）'
+    },
+    // 请按需替换为你的真实联系方式
+    contact: {
+      email: 'hi@morris-mo.dev',
+      phone: '138-0013-8000',
+      wechat: 'morris_mo_dev',
+      website: 'https://nobbshowcode.github.io',
+      github: 'https://github.com/NoBBShowCode'
+    },
+    // 全量本地化资产（位于 ./assets/，永久可控不依赖外部 CDN）
+    assets: {
+      plate: './assets/plate.webp?v=3',
+      casePlate: './assets/caseplate.webp?v=2',
+      cut: './assets/cut.webp?v=3',
+      badge: './assets/badge.webp',
+      trans: './assets/trans.mp4?v=2',
+      customAvatarUrl: './assets/avatar.webp?v=3'
+    },
+    resume: {
+      stats: [
+        { val: '1,550+', label: '单人旗舰平台提交' },
+        { val: '278', label: '生产零事故发布 (193后/85前)' },
+        { val: '173', label: 'MCP 生产级安全工具' },
+        { val: '60+', label: '跨境内部业务支撑人数' }
+      ],
+      skills: [
+        {
+          title: '后端与稳态交付',
+          desc: 'Java（Spring Boot / Security / JWT / MyBatis / Flyway）、Python（FastAPI / Django / DRF / asyncpg / SQLAlchemy）；精通事务一致性、乐观锁与 Redis / Redisson，独立落地 Jenkins 双受信流水线与 Nginx 蓝绿零停机发布。'
+        },
+        {
+          title: '数据库与性能治理',
+          desc: 'PostgreSQL、MySQL 索引与锁机制；擅长攻克大宽表 ORM N+1 慢查询、多维聚合超时（Query Cancellation）、事务内触发器追踪及并发加锁顺序死锁（pg_advisory_xact_lock）。'
+        },
+        {
+          title: '重型前端与多端',
+          desc: 'TypeScript、React（Next.js / TanStack Table）、Vue 2/3（Pinia / Element Plus）、uni-app 微信小程序；擅长万级单元格虚拟滚动与弱网大体积 PDF 线性化按页预览调优。'
+        },
+        {
+          title: 'Android 工业端',
+          desc: 'Kotlin、Jetpack Compose、Dagger Hilt、Room、WorkManager、CameraX；擅长 Zebra TC22/TC27 工业扫码防误读与离线优先（SSOT + Outbox + 幂等重传）架构。'
+        },
+        {
+          title: 'AI 防幻觉与 GEO',
+          desc: 'DeepSeek 等多模型接入、统一 AI 中心与主备容灾；擅长「大模型 + 确定性规则」防幻觉归因校验，以及多品牌 GEO 诊断采样、高相似度强拦截与归因工作台。'
+        },
+        {
+          title: 'MCP 与效能基建',
+          desc: '独立 TypeScript MCP 网关（mTLS / OAuth Scope 默认关闭 / 两阶段确认 / 有界限流）；自研多智能体 DAG 编排、Git Worktree 隔离与 Tauri 2 + SSH 隧道远程测试部署平台。'
+        }
+      ],
+      experience: {
+        company: '某跨境电商科技公司 · 全栈开发工程师',
+        period: '2024.02 – 至今',
+        bullets: [
+          '单人打通会员增长与运营提效闭环：近三年一人全责凡狮会多端平台（前后端/小程序/AI/GEO/运维测试，1,550+ 提交、193 次后端 / 85 次前端零事故发布），从 0→1 打通「获客诊断 → 活动转化 → 续费预警 → AI / MCP 自动化运营」全链路。',
+          '2 人团队扛起跨境多系统数字化升级：并行主导与维护供应链 OS、PLM、领星 RPA、BI 及工业 Android 终端，支撑内部 60+ 名运营、产品、采购、物流与仓库人员日常作业，根治死锁与超时瓶颈。',
+          '自研 AI 研发基建拉升团队交付吞吐：自研 AICommander 多智能体编排与 DevFleet 跨机测试部署平台，消除多 AI 编码冲突与版本漂移，使同版本远程部署提速 76%。'
+        ]
+      }
+    },
+    cases: [
+      {
+        id: 'lion-platform',
+        ticketTitle: 'LION PLATFORM',
+        rows: ['凡狮会会员运营中台', '单人全责 · 1,550+ 提交', '2024.02 – 至今'],
+        key: '// 01 凡狮会中台',
+        desc: '— 单人架构演进近三年的多端会员增长与智能化运营中台，交付 173 个生产级 MCP 工具与 278 次零停机发布。',
+        path: 'morris@prod:~/projects/lion-platform',
+        status: 'ZERO DOWNTIME · 3 YRS',
+        eyebrow: 'FLAGSHIP FULL-STACK & AI PLATFORM',
+        title: '凡狮会会员运营平台 · 全栈 / MCP / GEO',
+        sub: '后端 13 模块 + Vue 后台 + 83 路由小程序 + 官网，打通获客诊断、活动转化、续费预警与 AI 自动化运营全链路。',
+        stack: ['Java / Spring Boot', 'MySQL / Redisson', 'Vue 2 / uni-app', 'TypeScript MCP', 'Jenkins / Nginx'],
+        kpis: [
+          { val: '173', label: 'MCP 生产安全工具', note: 'mTLS + 两阶段写控' },
+          { val: '84.4%', label: '弱网 PDF 首屏提速', note: '9MB: 24.5s → 3.8s' },
+          { val: '193 / 85', label: '后/前端零事故发布', note: '111 份受控 Flyway' },
+          { val: '3,867', label: '2026 有效活动报名', note: '支撑 108 场活动闭环' }
+        ],
+        highlights: [
+          '<strong>会员增长与弱网体验：</strong>交付主子账号积分、微信支付退款与飞书续费预警；自建 PDF 线性化分页预览，弱网 9MB 首屏压至 3.8s。',
+          '<strong>MCP 安全网关接管高频运营：</strong>自研独立 TS MCP 网关，落地 OAuth Scope 默认关闭防扩权、「预览 Diff → 10 分钟确认」、乐观锁与幂等恢复。',
+          '<strong>GEO 六域工作台与 AI 复盘：</strong>≥80% 高相似度稿件强制拦截（旧版审批 409）与 Agent Fencing 防抢占；AI 复盘逐条引用溯源杜绝臆测。'
+        ],
+        vizType: 'flow',
+        vizTitle: 'SYSTEM ARCHITECTURE // FULL-LOOP',
+        vizData: [
+          { tag: 'ENTRY', title: '多端获客与 GEO 六域工作台', sub: '83 路由小程序 · 官网 · ≥80% 查重强拦截' },
+          { tag: 'CORE', title: 'Spring Boot 13 模块 + 统一 AI 中心', sub: '多模型路由 · AI 复盘/早报 · 会员健康度预警' },
+          { tag: 'GATEWAY', title: 'TypeScript MCP 安全网关 (173 Tools)', sub: 'mTLS · 预览 Diff 两阶段确认 · 有界限流' },
+          { tag: 'DEVOPS', title: 'Gitee + Jenkins 蓝绿零停机发布', sub: '650+ 测试 · 30min 观察守卫 · Flyway 111 份' }
+        ]
+      },
+      {
+        id: 'tower-supply-os',
+        ticketTitle: 'TOWER SUPPLY OS',
+        rows: ['跨境供应链中控与 AI 归因', '核心研发 · 299 提交', '2026.05 – 至今'],
+        key: '// 02 供应链 AI 中控',
+        desc: '— 服务 60+ 内部跨境业务人员，以「LLM + 确定性规则」实现万级英文退货精准归因，根治并发死锁与看板超时。',
+        path: 'morris@prod:~/projects/tower-supply-os',
+        status: '60+ INTERNAL USERS',
+        eyebrow: 'SUPPLY CHAIN OS & ANTI-HALLUCINATION AI',
+        title: 'Tower Supply OS — 供应链中控与 AI 退货归因平台',
+        sub: '将非结构化海外英文退货留言转化为可落地的品控与选品依据，统一多仓版本化库存快照与 BI 经营口径。',
+        stack: ['Python / FastAPI', 'asyncpg / PostgreSQL', 'Alembic / Redis', 'Next.js / React', 'DeepSeek LLM'],
+        kpis: [
+          { val: '98.05%', label: '退货原文抽因覆盖率', note: '4,929 条真实样本' },
+          { val: '66 → 0', label: '互斥标签冲突清零', note: '买家原文优先 + 程序拦截' },
+          { val: '12 → 0', label: '核心看板超时清零', note: '23 场景 + 断连取消查询' },
+          { val: '11,070', label: '主备容灾稳定任务组', note: '生产 3 批次稳定落地' }
+        ],
+        highlights: [
+          '<strong>防幻觉归因闭环：</strong>按品牌/产品线动态路由字典与 Prompt，确立「买家原文优先」防误购错归仓库，程序强拦截跨组互斥标签。',
+          '<strong>看板超时与失真治理：</strong>重构批量维度关联并支持客户端断连 Query Cancellation；日级核验隔离「真实零退货」与「数据缺口」。',
+          '<strong>彻底消除 PostgreSQL 死锁：</strong>定位人工审核与批量 AI 打标反向加锁根因，统一为租户级事务咨询锁 pg_advisory_xact_lock + 固定序行锁。'
+        ],
+        vizType: 'flow',
+        vizTitle: 'CONCURRENCY & ANTI-HALLUCINATION',
+        vizData: [
+          { tag: 'LLM', title: '品牌/产品线动态 Prompt 路由', sub: 'DeepSeek 主备容灾 · 3 批次 11,070 组任务' },
+          { tag: 'RULE', title: '确定性规则兜底与冲突拦截', sub: '买家原文优先 · 66 条互斥冲突 → 0' },
+          { tag: 'LOCK', title: 'pg_advisory_xact_lock 死锁根治', sub: '租户级事务咨询锁 + 固定顺序行锁回归通过' },
+          { tag: 'BI', title: '版本化库存快照 & 日级缺口核验', sub: '23 核心看板超时 12 → 0 · 经营口径统一' }
+        ]
+      },
+      {
+        id: 'lingxing-rpa',
+        ticketTitle: 'LINGXING RPA',
+        rows: ['ERP 采集与报关核对工作台', '独立主导 · 385 提交', '2026.02 – 至今'],
+        key: '// 03 领星 RPA 工作台',
+        desc: '— 从 0 到 1 独立打造的跨境数据自动采集与单据核对平台，报关误报 134 项清零且反例回放零漏报。',
+        path: 'morris@prod:~/projects/lingxing-rpa',
+        status: '0 FALSE NEGATIVES',
+        eyebrow: 'RPA AUTOMATION & DOCUMENT VERIFICATION',
+        title: '领星 ERP 报表自动采集与报关单智能核对工作台',
+        sub: '直接替代运营与物流高频手工导表、多货代反复制单，以及人肉逐项核对 PDF 报关单与 Excel 资料的易错流程。',
+        stack: ['Python / FastAPI', 'Playwright RPA', 'PyMuPDF / openpyxl', 'MySQL / Redis', 'Vue 3 / Docker'],
+        kpis: [
+          { val: '23,867', label: '单次同步商品记录', note: '稳定覆盖 135 家店铺' },
+          { val: '134 → 0', label: '典型样本误报清零', note: '消除二次人肉复核' },
+          { val: '0 漏报', label: '隐蔽错单全拦截', note: '34 反例 + 66 票回放' },
+          { val: '6+ 模板', label: '物流货代一键出单', note: '含德国 DHL 面单配对' }
+        ],
+        highlights: [
+          '<strong>全链路稳定采集出单：</strong>Playwright + APScheduler + Tenacity 定时同步 135 店；引入缩略图缓存、媒体共享与流式保活消除大文件导出超时。',
+          '<strong>严禁 Excel 反推原文：</strong>攻克紧凑 PDF 换行导致整行误标顽疾，坚持 PDF 内独立三角自证后再按字段隔离比对 Excel。',
+          '<strong>严谨反例回归保障可信度：</strong>沉淀 34 组隐蔽错单反例与 66 票历史回放集，实现零漏报并横向扩展德国 DHL 面单自动配对。'
+        ],
+        vizType: 'flow',
+        vizTitle: 'TRIANGLE SELF-VERIFICATION ENGINE',
+        vizData: [
+          { tag: 'RPA', title: 'Playwright 定时采集 135 店铺', sub: '认证链路修复 · 23,867 商品记录自动同步' },
+          { tag: 'PARSE', title: 'PyMuPDF 紧凑版式坐标解析', sub: '拒绝 Excel 目标值反推原文 · 防止幻觉凑数' },
+          { tag: 'PROOF', title: '数量 × 单价 = 行金额 三角自证', sub: '独立核验通过后再比对 Excel · 误报 134 → 0' },
+          { tag: 'EXPORT', title: '6+ 货代模板流式保活出单', sub: '连宇/诺派/九方 + 德国 DHL 自动配对' }
+        ]
+      },
+      {
+        id: 'tower-plm',
+        ticketTitle: 'TOWER PLM',
+        rows: ['产品研发与生命周期协作', '核心研发 · 561 提交', '2026.11 – 至今'],
+        key: '// 04 Tower PLM 调优',
+        desc: '— 打通 8 类跨部门岗位打样验收闭环，通过后端 N+1 根治与前端虚拟滚动实现大宽表 76% 提速。',
+        path: 'morris@prod:~/projects/tower-plm',
+        status: 'SQL -94% · DOM -93%',
+        eyebrow: 'COLLABORATION & EXTREME PERFORMANCE',
+        title: 'Tower PLM — 产品研发与生命周期协作系统',
+        sub: '基于 Dokuly 二次开发并接入企业 SSO，解决跨部门打样排期不透明与数百项目大宽表重型编辑卡顿痛点。',
+        stack: ['Python / Django 4.2', 'DRF / PostgreSQL', 'React / TypeScript', 'TanStack Table', 'Docker / SSO'],
+        kpis: [
+          { val: '-94%', label: '单请求 SQL 数骤降', note: '356 条 → 21 条' },
+          { val: '76% 提速', label: '首字节中位数耗时', note: '2.83s → 0.68s' },
+          { val: '-93%', label: '首屏渲染单元格压缩', note: '6,574 → 456 (316×38)' },
+          { val: '8 岗位', label: '跨部门签核闭环', note: '动态排期 + 草稿冲突保护' }
+        ],
+        highlights: [
+          '<strong>动态排期与签核闭环：</strong>按岗位自动分派任务与节点依赖排期重算（自动锁定已完成/人工确认节点），补齐退回整改与多轮打样隔离。',
+          '<strong>后端 ORM 极致瘦身：</strong>重构 Django 列表查询彻底消灭 N+1 并按需懒加载，JSON 载荷同步压缩 64%，中位 TTFB 压至 0.68s。',
+          '<strong>重型大宽表流畅编辑：</strong>基于 TanStack Table 实现虚拟滚动，完整保留固定首列、键盘焦点与行内编辑草稿，彻底消除掉帧。'
+        ],
+        vizType: 'bench',
+        vizTitle: 'PERFORMANCE BENCHMARK // BEFORE vs AFTER',
+        vizData: [
+          { label: '单请求 SQL 查询量', gain: '-94%', beforeTxt: '356 条', afterTxt: '21 条', beforePct: 100, afterPct: 6 },
+          { label: '首字节响应中位数 (TTFB)', gain: '-76%', beforeTxt: '2.83s', afterTxt: '0.68s', beforePct: 100, afterPct: 24 },
+          { label: '大宽表首屏 DOM 单元格', gain: '-93%', beforeTxt: '6,574', afterTxt: '456', beforePct: 100, afterPct: 7 },
+          { label: '接口 JSON 载荷体积', gain: '-64%', beforeTxt: '100%', afterTxt: '36%', beforePct: 100, afterPct: 36 }
+        ]
+      },
+      {
+        id: 'tower-mobile',
+        ticketTitle: 'TOWER MOBILE',
+        rows: ['工业手持仓储质检验箱端', '核心研发 · Zebra TC22', '2026.11 – 至今'],
+        key: '// 05 工业手持终端',
+        desc: '— 面向 Zebra TC22/TC27 仓库现场的 Android 离线优先终端，毫秒级扫码提速 14.8 倍，弱网零丢单。',
+        path: 'morris@prod:~/projects/tower-os-mobile',
+        status: '14.8× SCAN SPEEDUP',
+        eyebrow: 'INDUSTRIAL ANDROID & OFFLINE-FIRST',
+        title: 'Tower OS Mobile — 工业手持仓储质检与验箱终端',
+        sub: '覆盖飞书 SSO 统一登录、多品牌 QA 质检与出货验箱，在仓库弱网与密集条码环境下保障高效零差错作业。',
+        stack: ['Kotlin / Compose', 'Material 3 / Hilt', 'Room / WorkManager', 'Retrofit / CameraX', 'Zebra TC22'],
+        kpis: [
+          { val: '14.8×', label: '千箱级扫码解析提速', note: '145.4ms → 9.8ms' },
+          { val: '3,000', label: '本地内存索引标签量', note: '按批次版本严格隔离' },
+          { val: '0 丢单', label: '离线草稿与照片留存', note: 'SSOT + Outbox 断点续传' },
+          { val: '0.5.44', label: '多版本真机稳定交付', note: '0.5.41–0.5.44 连续发版' }
+        ],
+        highlights: [
+          '<strong>根治相邻条码串码误扫：</strong>针对商品条码与亚马逊透明计划标签紧邻痛点，设计分步核验状态机与码制动态切换，杜绝错发。',
+          '<strong>毫秒级本地索引响应：</strong>构建按批次版本隔离的本地内存索引，TC22 实测 3,000 标签解析由 145.4ms 降至 9.8ms，工艺图缩放丝滑。',
+          '<strong>离线优先 + 幂等续传：</strong>Room 作为唯一可信源（SSOT），配合持久化 Outbox + WorkManager 与唯一操作编号防重复提交。'
+        ],
+        vizType: 'flow',
+        vizTitle: 'OFFLINE-FIRST & BARCODE ENGINE',
+        vizData: [
+          { tag: 'SCAN', title: '分步核验状态机 + 码制动态切换', sub: '隔离商品条码与透明计划标签 · 根治串码' },
+          { tag: 'INDEX', title: '批次版本隔离内存索引 (9.8ms)', sub: '3,000 标签实测提速 14.8 倍 · 毫秒响应' },
+          { tag: 'SSOT', title: 'Room 本地唯一可信源', sub: '断网草稿与现场证据照片自动安全落盘' },
+          { tag: 'SYNC', title: 'Outbox + WorkManager 幂等重传', sub: '唯一操作编号防重复提交 · 联网自动续传' }
+        ]
+      },
+      {
+        id: 'aicommander',
+        ticketTitle: 'AICOMMANDER',
+        rows: ['多智能体编排与部署底座', '独立架构 · 自研基建', '2026.11 – 至今'],
+        key: '// 06 AI 研发底座',
+        desc: '— 自研多智能体 DAG 编排与 Tauri 2 跨机测试部署平台，消除并发冲突与版本漂移，远程部署提速 76%。',
+        path: 'morris@prod:~/infra/aicommander-devfleet',
+        status: 'DEPLOY -76% (39s)',
+        eyebrow: 'MULTI-AGENT ORCHESTRATION & DEVOPS INFRA',
+        title: 'AICommander & DevFleet — 多智能体编排与部署底座',
+        sub: '面向 2 人小团队维护多套生产系统的交付瓶颈，自研可控的多 AI 并行调度与跨机远程测试部署主控台。',
+        stack: ['Python / SQLite', 'Named Pipe / Worktree', 'React 19 / TS', 'Tauri 2 / Docker', 'SSH Tunnel / MCP'],
+        kpis: [
+          { val: '76% 提速', label: '同版本远程部署耗时', note: '163s → 39s 分层缓存' },
+          { val: 'DAG 调度', label: '多 AI 并行可控编排', note: 'Named Pipe + SQLite 状态机' },
+          { val: 'Worktree', label: '物理隔离与零漂移', note: '测/部/验强绑定同 Commit' },
+          { val: 'SSH 隧道', label: '无公网安全远程验收', note: '自动选机 + 闲置回收' }
+        ],
+        highlights: [
+          '<strong>多 AI 并发零冲突：</strong>基于 Windows 命名管道与 SQLite 事务状态机按 DAG 编排 Codex 与 Antigravity，支持重启断点续跑与执行幂等。',
+          '<strong>Commit 级强一致交付：</strong>通过 Git Worktree 物理隔离多任务代码改动，将测试、部署与验收强绑定至同一 Commit 快照。',
+          '<strong>突破本机算力瓶颈：</strong>React 19 + Tauri 2 主控台实现远程测试机探测自动选机、服务监控与分层缓存构建，部署耗时压至 39s。'
+        ],
+        vizType: 'bench',
+        vizTitle: 'DEVFLEET PIPELINE & DEPLOY GAIN',
+        vizData: [
+          { label: '同版本远程构建与部署耗时', gain: '-76%', beforeTxt: '163s', afterTxt: '39s', beforePct: 100, afterPct: 24 },
+          { label: '多智能体并发代码冲突率', gain: '归零', beforeTxt: '高频阻塞', afterTxt: 'Worktree隔离', beforePct: 92, afterPct: 5 },
+          { label: '测 / 部 / 验 Commit 一致性', gain: '100%', beforeTxt: '人工易漂移', afterTxt: '快照强绑定', beforePct: 45, afterPct: 100 }
+        ]
+      }
+    ]
+  };
+
+  /* =====================================================================
+   * 2. DOM REFERENCES & STATE
+   * ===================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const frame = $('frame');
+  const plate = $('plate');
+  const cut = $('cut');
+  const wm = $('wm');
+  const scriptEl = $('script');
+  const badge = $('badge');
+  const badgeImg = $('badgeImg');
+  const badgePhoto = $('badgePhoto');
+  const badgeHit = $('badgeHit');
+  const trans = $('trans');
+  const caseplate = $('caseplate');
+  const screen = $('screen');
+  const caseSlidesWrap = $('caseSlides');
+  const flashEl = $('flash');
+
+  const mWm = $('mWm');
+  const mScript = $('mScript');
+  const mBadge = $('mBadge');
+  const hint = $('hint');
+  const ticket = $('ticket');
+  const desc = $('desc');
+  const btnPrev = $('btnPrev');
+  const btnNext = $('btnNext');
+  const btnOverview = $('btnOverview');
+  const btnProjects = $('btnProjects');
+  const btnResume = $('btnResume');
+  const btnContact = $('btnContact');
+  const btnLogo = $('btnLogo');
+
+  const resumeModal = $('resumeModal');
+  const contactModal = $('contactModal');
+  const caseDetailModal = $('caseDetailModal');
+  const btnMobileDetail = $('btnMobileDetail');
+  const toastEl = $('toast');
+
+  const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur = (ms) => (RM ? 0 : ms);
+
+  let mode = 'hero'; // 'hero' | 'case'
+  let busy = false;
+  let curCase = 0;
+  let transReady = false;
+  let swayAnim = null;
+  let wheelLockUntil = 0;
+  let modalOpen = false;
+  let toastTimer = null;
+
+  const CASES = SITE_CONFIG.cases;
+
+  /* =====================================================================
+   * 3. HYDRATE CONTENT FROM SITE_CONFIG
+   * ===================================================================== */
+  function hydrateConfig() {
+    const { brand, contact, assets, resume } = SITE_CONFIG;
+    $('wmText').textContent = brand.wordmark;
+    $('mWmText').textContent = brand.wordmark;
+    btnLogo.textContent = brand.wordmark;
+    scriptEl.textContent = brand.handwriting;
+    mScript.textContent = brand.handwriting;
+
+    $('badgeYear').textContent = brand.year;
+    $('badgeRole').textContent = brand.roleBadge;
+    $('badgeName').textContent = `${brand.cnName} · ${brand.enName.split(' ')[0].toUpperCase()}`;
+    $('badgeFocus').textContent = brand.focusBadge;
+    $('badgeTrack').textContent = brand.trackBadge;
+    $('badgeEmail').textContent = contact.email;
+
+    plate.src = assets.plate;
+    cut.src = assets.cut;
+    caseplate.src = assets.casePlate;
+    badgeImg.src = assets.badge;
+
+    if (assets.customAvatarUrl) {
+      badgePhoto.classList.add('custom-avatar');
+      badgePhoto.style.backgroundImage = `url("${assets.customAvatarUrl}")`;
+    } else {
+      badgePhoto.style.backgroundImage = `url("${assets.cut}")`;
+    }
+
+    // Clone badge for mobile
+    const clonedBadge = badge.cloneNode(true);
+    clonedBadge.removeAttribute('id');
+    clonedBadge.classList.remove('pre');
+    clonedBadge.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    const clonedHit = clonedBadge.querySelector('.hit');
+    if (clonedHit) clonedHit.addEventListener('click', () => openModal(contactModal));
+    mBadge.appendChild(clonedBadge);
+
+    // Build interactive laptop screens
+    caseSlidesWrap.innerHTML = CASES.map((c, idx) => {
+      const kpiHtml = c.kpis.map((k) => `
+        <div class="sc-kpi">
+          <div class="sc-kpi-val">${k.val}</div>
+          <div class="sc-kpi-label">${k.label}</div>
+          <div class="sc-kpi-note">${k.note}</div>
+        </div>
+      `).join('');
+
+      const hiHtml = c.highlights.map((h, i) => `
+        <li><span class="idx">0${i + 1}</span><span>${h}</span></li>
+      `).join('');
+
+      const stackHtml = c.stack.map((s) => `<span class="sc-chip">${s}</span>`).join('');
+
+      let vizHtml = '';
+      if (c.vizType === 'flow') {
+        vizHtml = c.vizData.map((step, i) => `
+          <div class="flow-step">
+            <span class="flow-badge">${step.tag}</span>
+            <div class="flow-text">${step.title}<small>${step.sub}</small></div>
+          </div>
+          ${i < c.vizData.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}
+        `).join('');
+      } else {
+        vizHtml = c.vizData.map((b) => `
+          <div class="bench-item">
+            <div class="bench-top"><span>${b.label}</span><em>${b.gain}</em></div>
+            <div class="bench-bars">
+              <div class="bench-row">
+                <span>BEFORE</span>
+                <div class="bench-track"><div class="bench-fill before" style="width:${b.beforePct}%"></div></div>
+                <span style="text-align:right">${b.beforeTxt}</span>
+              </div>
+              <div class="bench-row">
+                <span>AFTER</span>
+                <div class="bench-track"><div class="bench-fill after" style="width:${b.afterPct}%"></div></div>
+                <span style="text-align:right;color:var(--mint-bright)">${b.afterTxt}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const tabsHtml = CASES.map((item, tIdx) => `
+        <button type="button" class="sc-tab ${tIdx === idx ? 'active' : ''}" data-jump="${tIdx}">0${tIdx + 1}</button>
+      `).join('');
+
+      return `
+        <section class="case-slide" data-slide="${idx}">
+          <div class="sc-bar">
+            <div class="sc-dots"><i></i><i></i><i></i></div>
+            <span class="sc-path">${c.path}</span>
+            <span class="sc-status">${c.status}</span>
+          </div>
+          <div class="sc-body">
+            <div class="sc-head">
+              <div class="sc-head-left">
+                <div class="sc-eyebrow">${c.eyebrow}</div>
+                <h3 class="sc-title">${c.title}</h3>
+                <p class="sc-sub">${c.sub}</p>
+              </div>
+              <div class="sc-stack">${stackHtml}</div>
+            </div>
+            <div class="sc-kpis">${kpiHtml}</div>
+            <div class="sc-main">
+              <div class="sc-panel">
+                <div class="sc-panel-title"><span>KEY ENGINEERING IMPACT</span><span>0${idx + 1} / 0${CASES.length}</span></div>
+                <ul class="sc-highlights">${hiHtml}</ul>
+              </div>
+              <div class="sc-panel">
+                <div class="sc-panel-title"><span>${c.vizTitle}</span></div>
+                <div class="sc-viz">${vizHtml}</div>
+              </div>
+            </div>
+          </div>
+          <div class="sc-foot">
+            <div class="sc-tabs">${tabsHtml}</div>
+            <div class="sc-actions">
+              <button type="button" class="sc-action-btn" data-open-resume>完整技能简历</button>
+              <button type="button" class="sc-action-btn" data-next-case>下一个项目 →</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }).join('');
+
+    // Wire laptop screen internal buttons
+    caseSlidesWrap.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        const idx = Number(jumpBtn.dataset.jump);
+        if (!Number.isNaN(idx) && idx !== curCase && mode === 'case' && !busy) swapTo(idx);
+        return;
+      }
+      if (e.target.closest('[data-open-resume]')) {
+        openModal(resumeModal);
+        return;
+      }
+      if (e.target.closest('[data-next-case]')) {
+        if (mode === 'case' && !busy) goNextCase();
+      }
+    });
+
+    // Hydrate Resume Modal
+    $('resumeBody').innerHTML = `
+      <div class="pm-stats">
+        ${resume.stats.map((s) => `<div class="pm-stat"><strong>${s.val}</strong><span>${s.label}</span></div>`).join('')}
+      </div>
+      <div class="pm-sec-title">01 / 核心专业技能矩阵</div>
+      <div class="skill-grid">
+        ${resume.skills.map((sk) => `<div class="skill-card"><h5>${sk.title}</h5><p>${sk.desc}</p></div>`).join('')}
+      </div>
+      <div class="pm-sec-title">02 / 工作经历</div>
+      <div class="exp-box">
+        <div class="exp-top">
+          <h5>${resume.experience.company}</h5>
+          <span>${resume.experience.period}</span>
+        </div>
+        <ul class="exp-list">
+          ${resume.experience.bullets.map((b) => `<li>${b}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="contact-cta-row">
+        <button type="button" class="btn-solid" id="resumeToProjects">查看 6 大核心项目演示</button>
+        <button type="button" class="btn-outline" id="resumeToContact">获取联系方式 / 约面试</button>
+      </div>
+    `;
+
+    $('resumeToProjects').addEventListener('click', () => {
+      closeModals();
+      if (mode === 'hero' && !busy) toCase();
+    });
+    $('resumeToContact').addEventListener('click', () => {
+      closeModals();
+      openModal(contactModal);
+    });
+
+    // Hydrate Contact Modal
+    const contactItems = [
+      { lbl: 'EMAIL', val: contact.email, copy: contact.email },
+      { lbl: 'PHONE', val: contact.phone, copy: contact.phone },
+      { lbl: 'WECHAT', val: contact.wechat, copy: contact.wechat },
+      { lbl: 'LOCATION', val: brand.location, copy: '' },
+      { lbl: 'GITHUB', val: contact.github, copy: contact.github }
+    ];
+
+    $('contactBody').innerHTML = `
+      <div class="contact-badge-pill">${brand.statusText}</div>
+      <div class="contact-rows">
+        ${contactItems.map((it) => `
+          <div class="contact-row">
+            <div>
+              <div class="lbl">${it.lbl}</div>
+              <div class="val">${it.val}</div>
+            </div>
+            ${it.copy ? `<button type="button" class="copy-btn" data-copy="${it.copy}">COPY</button>` : ''}
+          </div>
+        `).join('')}
+      </div>
+      <div class="contact-cta-row">
+        <a class="btn-solid" href="mailto:${contact.email}?subject=${encodeURIComponent('面试邀请 / 技术交流 — 莫江钊')}">发送邮件</a>
+        <button type="button" class="btn-outline" id="contactToResume">浏览技能与经历</button>
+      </div>
+    `;
+
+    $('contactBody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy]');
+      if (btn) copyText(btn.dataset.copy);
+    });
+    $('contactToResume').addEventListener('click', () => {
+      closeModals();
+      openModal(resumeModal);
+    });
+
+    // Load transition video as Blob when configured
+    if (assets.trans) preloadTransitionClip(assets.trans);
+  }
+
+  function preloadTransitionClip(url) {
+    const markReady = () => { transReady = true; };
+    trans.addEventListener('loadeddata', markReady, { once: true });
+    trans.addEventListener('canplay', markReady, { once: true });
+
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then((blob) => {
+        trans.src = URL.createObjectURL(blob);
+        trans.load();
+      })
+      .catch(() => {
+        trans.src = url;
+        trans.load();
+      });
+  }
+
+  /* =====================================================================
+   * 4. RESPONSIVE FRAME FITTING (EXACT BRIEF FORMULAS)
+   * ===================================================================== */
+  const isMobile = () => window.innerWidth <= 820;
+
+  function updateRootUnit() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const n = isMobile() ? W / 430 : Math.min(W / 1440, H / 900);
+    document.documentElement.style.setProperty('--n', n + 'px');
+  }
+
+  function pose(m) {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+
+    if (!isMobile()) {
+      const cover = Math.max(W / 1440, H / 810);
+      const u = Math.min(W / 1440, H / 900);
+      if (m === 'hero') {
+        const s = cover;
+        return { s, x: (W - 1440 * s) / 2, y: 0 };
+      } else {
+        const top = 66 * u;
+        const fit = (H - top - 28 * u) / (762 - 79);
+        let s, y;
+        if (fit >= cover) {
+          s = cover;
+          y = Math.min(0, Math.max(H - 810 * s, top - 79 * s));
+        } else {
+          s = fit;
+          y = top - 79 * fit;
+        }
+        return { s, x: (W - 1440 * s) / 2, y };
+      }
+    } else {
+      if (m === 'hero') {
+        const s = Math.min(W / 650, (0.62 * H) / 810);
+        return { s, x: W / 2 - 805 * s, y: H - 790 * s };
+      } else {
+        const ticketH = ticket.offsetHeight || 168;
+        const descH = desc.offsetHeight || 74;
+        const navH = 0.022 * H + 42 + 22;
+        const uiBottom = 62 + ticketH + 18 + Math.max(60, descH) + 14;
+        const s = Math.min((W - 28) / 905, Math.max(0.2, (H - navH - uiBottom) / (762 - 95)));
+        return { s, x: W / 2 - 720 * s, y: H - navH - 762 * s };
+      }
+    }
+  }
+
+  function fitHero(p) {
+    if (isMobile()) return;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const { s, x, y } = p;
+    const vl = Math.max(0, -x / s);
+    const vr = Math.min(1440, (W - x) / s);
+    const pad = 18 / s;
+
+    wm.style.left = (vl + 0.6 * pad) + 'px';
+    wm.style.width = (vr - vl - 1.2 * pad) + 'px';
+
+    badge.style.left = Math.min(986, vr - pad - 417) + 'px';
+    const vb = Math.min(810, (H - y) / s);
+    badge.style.top = Math.min(-165, vb - 56 / s - 935) + 'px';
+
+    scriptEl.style.left = (vl + pad + 70) + 'px';
+  }
+
+  function place(m) {
+    updateRootUnit();
+    frame.classList.toggle('d-fade', !isMobile());
+    frame.classList.toggle('m-fade', isMobile());
+
+    const p = pose(m);
+    frame.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
+    frame.classList.toggle('m-case', m === 'case');
+    stage.classList.toggle('m-case', m === 'case');
+
+    if (m === 'hero') fitHero(p);
+
+    if (isMobile()) {
+      const mbs = (mBadge.offsetWidth || window.innerWidth * 0.27) / 582;
+      document.documentElement.style.setProperty('--mbs', mbs);
+      document.documentElement.style.setProperty('--th', (ticket.offsetHeight || 168) + 'px');
+    }
+  }
+
+  /* =====================================================================
+   * 5. WEB ANIMATIONS: ENTRANCE, SWAY, HOVER SWING
+   * ===================================================================== */
+  const EASE_OUT = 'cubic-bezier(.2,.8,.2,1)';
+  const EASE_IN = 'cubic-bezier(.5,0,.75,0)';
+
+  function startSway() {
+    if (RM || isMobile()) return;
+    if (swayAnim) swayAnim.cancel();
+    swayAnim = badge.animate(
+      [{ transform: 'rotate(-1.1deg)' }, { transform: 'rotate(1.1deg)' }],
+      { duration: 3200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }
+    );
+  }
+
+  function stopSway() {
+    if (swayAnim) {
+      swayAnim.cancel();
+      swayAnim = null;
+    }
+  }
+
+  function runEntrance() {
+    if (document.documentElement.dataset.in) return;
+    document.documentElement.dataset.in = '1';
+
+    const tags = [btnOverview, btnProjects, btnResume, btnContact];
+    const revealAll = () => {
+      document.querySelectorAll('.pre').forEach((el) => el.classList.remove('pre'));
+    };
+
+    if (RM) {
+      revealAll();
+      return;
+    }
+
+    revealAll();
+
+    tags.forEach((el, i) => {
+      el.animate(
+        [
+          { opacity: 0, transform: 'translateY(-40px) rotate(-4deg)' },
+          { opacity: 1, transform: 'none' }
+        ],
+        { duration: 700, delay: 120 + i * 80, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'both' }
+      );
+    });
+
+    const activeWm = isMobile() ? mWm : wm;
+    const activeScript = isMobile() ? mScript : scriptEl;
+    const activeBadge = isMobile() ? mBadge : badge;
+
+    activeWm.animate(
+      [
+        { opacity: 0, transform: 'translateY(60px)', clipPath: 'inset(100% 0 0 0)' },
+        { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)' }
+      ],
+      { duration: 1100, delay: 260, easing: EASE_OUT, fill: 'both' }
+    );
+
+    activeScript.animate(
+      [
+        { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+        { opacity: 1, clipPath: 'inset(0 0 0 0)' }
+      ],
+      { duration: 900, delay: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }
+    );
+
+    const dropAnim = activeBadge.animate(
+      [
+        { opacity: 0, transform: 'translateY(-120%) rotate(8deg)', offset: 0 },
+        { opacity: 1, transform: 'translateY(0) rotate(-3deg)', offset: 0.6 },
+        { opacity: 1, transform: 'translateY(0) rotate(1.6deg)', offset: 0.8 },
+        { opacity: 1, transform: 'rotate(0deg)', offset: 1 }
+      ],
+      { duration: 1500, delay: 700, easing: EASE_OUT, fill: 'both' }
+    );
+
+    dropAnim.onfinish = () => {
+      if (mode === 'hero') startSway();
+    };
+
+    hint.animate(
+      [{ opacity: 0 }, { opacity: 0.85 }],
+      { duration: 600, delay: 1800, easing: EASE_OUT, fill: 'both' }
+    );
+  }
+
+  badgeHit.addEventListener('pointerenter', () => {
+    if (RM || mode !== 'hero' || busy) return;
+    badge.animate(
+      [
+        { transform: 'rotate(0deg)' },
+        { transform: 'rotate(-6deg)' },
+        { transform: 'rotate(4deg)' },
+        { transform: 'rotate(-2deg)' },
+        { transform: 'rotate(0deg)' }
+      ],
+      { duration: 1400, easing: 'ease-out', composite: 'add' }
+    );
+  });
+
+  badgeHit.addEventListener('click', () => {
+    if (mode === 'hero' && !busy) openModal(contactModal);
+  });
+
+  /* =====================================================================
+   * 6. CASE DATA FILL & TRANSITIONS (TO CASE / SWAP / TO HERO)
+   * ===================================================================== */
+  const wait = (ms) => new Promise((r) => setTimeout(r, dur(ms)));
+
+  function fillCase(i) {
+    const c = CASES[i];
+    $('tkTitle').textContent = c.ticketTitle;
+    $('tkR1').textContent = c.rows[0];
+    $('tkR2').textContent = c.rows[1];
+    $('tkR3').textContent = c.rows[2];
+    $('descKey').textContent = c.key;
+    $('descText').textContent = c.desc;
+    const counter = `${String(i + 1).padStart(2, '0')} / ${String(CASES.length).padStart(2, '0')}`;
+    $('descNum').textContent = counter;
+    btnMobileDetail.textContent = `${String(i + 1).padStart(2, '0')}/${String(CASES.length).padStart(2, '0')} · 项目详情`;
+    btnPrev.classList.toggle('dim', i === 0);
+    if (isMobile()) {
+      document.documentElement.style.setProperty('--th', (ticket.offsetHeight || 168) + 'px');
+      place('case');
+    }
+  }
+
+  function openCaseDetail(i) {
+    const c = CASES[i];
+    $('caseDetailEyebrow').textContent = `${c.eyebrow} // 0${i + 1} OF 0${CASES.length}`;
+    $('caseDetailTitle').textContent = c.title;
+    $('caseDetailSub').textContent = c.sub;
+    $('caseDetailBody').innerHTML = `
+      <div class="pm-stats">
+        ${c.kpis.map((k) => `<div class="pm-stat"><strong>${k.val}</strong><span>${k.label} · ${k.note}</span></div>`).join('')}
+      </div>
+      <div class="pm-sec-title">核心工程突破</div>
+      <div class="exp-box">
+        <ul class="exp-list">
+          ${c.highlights.map((h) => `<li>${h}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="pm-sec-title">技术栈</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${c.stack.map((s) => `<span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:4px;background:#e6edf5;color:var(--green-900);">${s}</span>`).join('')}
+      </div>
+      <div class="contact-cta-row">
+        <button type="button" class="btn-outline" id="cdResume">完整技能简历</button>
+        <button type="button" class="btn-solid" id="cdContact">联系莫江钊</button>
+      </div>
+    `;
+    $('cdResume').addEventListener('click', () => { closeModals(); openModal(resumeModal); });
+    $('cdContact').addEventListener('click', () => { closeModals(); openModal(contactModal); });
+    openModal(caseDetailModal);
+  }
+
+  function showSlide(i, scaleFrom = 1.06, duration = 700) {
+    const slides = caseSlidesWrap.querySelectorAll('.case-slide');
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === i);
+      if (idx !== i) {
+        s.getAnimations().forEach((a) => a.cancel());
+        s.style.opacity = 0;
+      }
+    });
+    const target = slides[i];
+    if (!target) return;
+    target.getAnimations().forEach((a) => a.cancel());
+    target.animate(
+      [
+        { opacity: 0, transform: `scale(${scaleFrom})` },
+        { opacity: 1, transform: 'scale(1)' }
+      ],
+      { duration: dur(duration), easing: EASE_OUT, fill: 'forwards' }
+    );
+  }
+
+  function flashScreen(peak = 0.55, duration = 600) {
+    if (RM) return;
+    flashEl.getAnimations().forEach((a) => a.cancel());
+    flashEl.animate(
+      [{ opacity: 0 }, { opacity: peak, offset: 0.28 }, { opacity: 0 }],
+      { duration, easing: 'ease-out' }
+    );
+  }
+
+  function caseIn(i, first = true) {
+    fillCase(i);
+    ticket.getAnimations().forEach((a) => a.cancel());
+    ticket.animate(
+      [
+        { opacity: 0, transform: 'translateY(-60px) rotate(-6deg)', offset: 0 },
+        { opacity: 1, transform: 'translateY(6px) rotate(1.2deg)', offset: 0.7 },
+        { opacity: 1, transform: 'none', offset: 1 }
+      ],
+      { duration: dur(800), delay: dur(first ? 150 : 0), easing: EASE_OUT, fill: 'forwards' }
+    );
+
+    const children = [...desc.children];
+    children.forEach((el, k) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'none' }
+        ],
+        { duration: dur(600), delay: dur((first ? 250 : 80) + k * 70), easing: EASE_OUT, fill: 'forwards' }
+      );
+    });
+  }
+
+  function caseOut() {
+    ticket.getAnimations().forEach((a) => a.cancel());
+    const tAnim = ticket.animate(
+      [
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translateY(-40px) rotate(4deg)' }
+      ],
+      { duration: dur(380), easing: EASE_IN, fill: 'forwards' }
+    );
+
+    const dAnims = [...desc.children].map((el, k) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      return el.animate(
+        [
+          { opacity: 1, transform: 'none' },
+          { opacity: 0, transform: 'translateY(-10px)' }
+        ],
+        { duration: dur(300), delay: dur(k * 40), easing: EASE_IN, fill: 'forwards' }
+      );
+    });
+
+    return Promise.all([tAnim.finished, ...dAnims.map((a) => a.finished)]).catch(() => {});
+  }
+
+  function heroOut() {
+    stopSway();
+    [wm, mWm].forEach((el) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-40px)' }],
+        { duration: dur(380), easing: EASE_IN, fill: 'forwards' }
+      );
+      el.style.opacity = '0';
+    });
+
+    [scriptEl, mScript].forEach((el) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: dur(380), easing: EASE_IN, fill: 'forwards' }
+      );
+      el.style.opacity = '0';
+    });
+
+    [badge, mBadge].forEach((el) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-110%) rotate(-6deg)' }],
+        { duration: dur(380), easing: EASE_IN, fill: 'forwards' }
+      );
+      el.style.opacity = '0';
+    });
+  }
+
+  function heroIn() {
+    [wm, mWm, scriptEl, mScript, badge, mBadge].forEach((el) => {
+      el.style.opacity = '';
+      el.style.visibility = '';
+    });
+
+    const activeWm = isMobile() ? mWm : wm;
+    const activeScript = isMobile() ? mScript : scriptEl;
+    const activeBadge = isMobile() ? mBadge : badge;
+
+    activeWm.getAnimations().forEach((a) => a.cancel());
+    activeWm.animate(
+      [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+      { duration: dur(700), easing: EASE_OUT, fill: 'forwards' }
+    );
+
+    activeScript.getAnimations().forEach((a) => a.cancel());
+    activeScript.animate(
+      [
+        { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+        { opacity: 1, clipPath: 'inset(0 0 0 0)' }
+      ],
+      { duration: dur(700), delay: dur(250), easing: EASE_OUT, fill: 'forwards' }
+    );
+
+    activeBadge.getAnimations().forEach((a) => a.cancel());
+    const bAnim = activeBadge.animate(
+      [
+        { opacity: 0, transform: 'translateY(-110%) rotate(6deg)', offset: 0 },
+        { opacity: 1, transform: 'translateY(0) rotate(-2deg)', offset: 0.7 },
+        { opacity: 1, transform: 'rotate(0deg)', offset: 1 }
+      ],
+      { duration: dur(1100), easing: EASE_OUT, fill: 'forwards' }
+    );
+    bAnim.onfinish = () => {
+      if (mode === 'hero') startSway();
+    };
+  }
+
+  function setBusy(v) {
+    busy = v;
+    document.body.classList.toggle('busy', v);
+  }
+
+  function updateNavHighlight() {
+    btnOverview.classList.toggle('is-active', mode === 'hero');
+    btnProjects.classList.toggle('is-active', mode === 'case');
+  }
+
+  async function toCase(targetIndex = curCase) {
+    if (busy || mode === 'case') return;
+    setBusy(true);
+    curCase = targetIndex;
+
+    // 1. Hero out
+    heroOut();
+    await wait(330);
+
+    // 2. Reduced motion or cinematic depth-zoom dive when AI transition clip is not yet configured
+    if (RM || !transReady || !trans.duration) {
+      document.documentElement.style.setProperty('--glide', '0.85s');
+      frame.classList.add('glide');
+      place('case');
+
+      plate.getAnimations().forEach((a) => a.cancel());
+      cut.getAnimations().forEach((a) => a.cancel());
+      caseplate.getAnimations().forEach((a) => a.cancel());
+
+      const pOut = plate.animate(
+        [
+          { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+          { transform: 'scale(1.16)', filter: 'blur(10px)', opacity: 0.25 }
+        ],
+        { duration: dur(720), easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
+      ).finished.catch(() => {});
+
+      const cOut = cut.animate(
+        [
+          { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+          { transform: 'scale(1.16)', filter: 'blur(8px)', opacity: 0 }
+        ],
+        { duration: dur(520), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+      ).finished.catch(() => {});
+
+      const cpIn = caseplate.animate(
+        [
+          { transform: 'scale(0.92)', filter: 'blur(10px)', opacity: 0 },
+          { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }
+        ],
+        { duration: dur(760), delay: dur(100), easing: EASE_OUT, fill: 'forwards' }
+      ).finished.catch(() => {});
+
+      await Promise.all([pOut, cOut, cpIn]);
+      plate.style.visibility = 'hidden';
+      cut.style.opacity = '0';
+      arriveCase(curCase);
+      return;
+    }
+
+    // 3. Play AI camera dive clip with eased playbackRate curve (~1.72s)
+    plate.getAnimations().forEach((a) => a.cancel());
+    caseplate.getAnimations().forEach((a) => a.cancel());
+    caseplate.style.opacity = '0';
+    caseplate.style.filter = 'none';
+
+    trans.pause();
+    trans.playbackRate = 1.8;
+    trans.currentTime = 0;
+    trans.style.opacity = '1';
+
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    plate.style.visibility = 'hidden';
+
+    cut.getAnimations().forEach((a) => a.cancel());
+    cut.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+
+    document.documentElement.style.setProperty('--glide', '1.6s');
+    frame.classList.add('glide');
+    place('case');
+
+    try {
+      await trans.play();
+      await new Promise((resolve) => {
+        const safety = setTimeout(resolve, 3400);
+        const step = () => {
+          const d = trans.duration || 5.04;
+          const p = trans.currentTime / d;
+          if (trans.ended || p >= 0.995) {
+            clearTimeout(safety);
+            resolve();
+            return;
+          }
+          trans.playbackRate = Math.max(1.2, 1.8 + 2.4 * Math.sin(Math.PI * Math.min(p * 1.08, 1)));
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    } catch (_) {
+      // Autoplay blocked fallback
+    }
+
+    trans.pause();
+    caseplate.getAnimations().forEach((a) => a.cancel());
+    caseplate.style.filter = 'none';
+    caseplate.style.opacity = '1';
+    await new Promise((r) => requestAnimationFrame(r));
+    trans.style.opacity = '0';
+
+    arriveCase(curCase);
+  }
+
+  function arriveCase(i) {
+    mode = 'case';
+    document.body.classList.add('is-case');
+    updateNavHighlight();
+
+    plate.style.visibility = 'hidden';
+    cut.style.opacity = '0';
+
+    screen.getAnimations().forEach((a) => a.cancel());
+    screen.style.opacity = '1';
+    flashScreen(0.55, 600);
+    showSlide(i, 1.06, 700);
+    caseIn(i, true);
+
+    setTimeout(() => {
+      setBusy(false);
+      frame.classList.remove('glide');
+    }, dur(700));
+  }
+
+  async function swapTo(n) {
+    if (busy || mode !== 'case') return;
+    setBusy(true);
+
+    const oldSlide = caseSlidesWrap.querySelector(`.case-slide[data-slide="${curCase}"]`);
+    const oldFade = oldSlide
+      ? oldSlide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur(350), easing: EASE_IN, fill: 'forwards' }).finished.catch(() => {})
+      : Promise.resolve();
+
+    await Promise.all([caseOut(), oldFade]);
+
+    curCase = n;
+    flashScreen(0.35, 420);
+    showSlide(curCase, 1.04, 500);
+    caseIn(curCase, false);
+
+    setTimeout(() => setBusy(false), dur(520));
+  }
+
+  function goNextCase() {
+    const next = (curCase + 1) % CASES.length;
+    swapTo(next);
+  }
+
+  function goPrevCase() {
+    if (curCase === 0) {
+      toHero();
+    } else {
+      swapTo(curCase - 1);
+    }
+  }
+
+  async function toHero() {
+    if (busy || mode === 'hero') return;
+    setBusy(true);
+
+    const cOut = caseOut();
+    screen.getAnimations().forEach((a) => a.cancel());
+    const sOut = screen.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur(300), fill: 'forwards' }).finished.catch(() => {});
+    await Promise.all([cOut, sOut]);
+
+    mode = 'hero';
+    document.body.classList.remove('is-case');
+    updateNavHighlight();
+
+    document.documentElement.style.setProperty('--glide', '0.9s');
+    frame.classList.add('glide');
+    place('hero');
+
+    plate.style.visibility = 'visible';
+    trans.pause();
+    trans.style.opacity = '0';
+    cut.getAnimations().forEach((a) => a.cancel());
+    cut.animate(
+      [
+        { transform: 'scale(1.08)', filter: 'blur(6px)', opacity: 0 },
+        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }
+      ],
+      { duration: dur(700), delay: dur(150), easing: EASE_OUT, fill: 'forwards' }
+    );
+
+    caseplate.getAnimations().forEach((a) => a.cancel());
+    caseplate.animate(
+      [
+        { opacity: 1, filter: 'blur(0px)' },
+        { opacity: 0, filter: 'blur(12px)' }
+      ],
+      { duration: dur(800), easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
+    );
+
+    plate.getAnimations().forEach((a) => a.cancel());
+    plate.animate(
+      [
+        { transform: 'scale(1.12)', filter: 'blur(8px)', opacity: 1 },
+        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }
+      ],
+      { duration: dur(900), easing: EASE_OUT, fill: 'forwards' }
+    );
+
+    setTimeout(() => heroIn(), dur(250));
+    setTimeout(() => {
+      setBusy(false);
+      frame.classList.remove('glide');
+    }, dur(1000));
+  }
+
+  /* =====================================================================
+   * 7. MODALS & CLIPBOARD TOAST
+   * ===================================================================== */
+  function openModal(el) {
+    closeModals();
+    el.classList.add('open');
+    modalOpen = true;
+  }
+
+  function closeModals() {
+    resumeModal.classList.remove('open');
+    contactModal.classList.remove('open');
+    caseDetailModal.classList.remove('open');
+    modalOpen = false;
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('COPIED // ' + text)).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('COPIED // ' + text);
+    } catch (_) {
+      showToast('请手动复制: ' + text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', closeModals));
+  [resumeModal, contactModal, caseDetailModal].forEach((m) => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) closeModals();
+    });
+  });
+
+  btnMobileDetail.addEventListener('click', () => {
+    if (mode === 'case') openCaseDetail(curCase);
+  });
+
+  /* =====================================================================
+   * 8. INPUT CAPTURE (WHEEL, TOUCH, KEYS, CLICKS)
+   * ===================================================================== */
+  btnOverview.addEventListener('click', () => {
+    closeModals();
+    if (mode === 'case') toHero();
+  });
+
+  btnLogo.addEventListener('click', () => {
+    closeModals();
+    if (mode === 'case') toHero();
+  });
+
+  btnProjects.addEventListener('click', () => {
+    closeModals();
+    if (mode === 'hero') toCase(curCase);
+  });
+
+  btnResume.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal(resumeModal);
+  });
+
+  btnContact.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal(contactModal);
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (!busy && mode === 'case') goPrevCase();
+  });
+
+  btnNext.addEventListener('click', () => {
+    if (!busy && mode === 'case') goNextCase();
+  });
+
+  // Wheel
+  window.addEventListener('wheel', (e) => {
+    if (modalOpen) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (busy || now < wheelLockUntil) return;
+    if (Math.abs(e.deltaY) < 18) return;
+
+    wheelLockUntil = now + 900;
+    if (e.deltaY > 0) {
+      if (mode === 'hero') toCase(0);
+      else goNextCase();
+    } else {
+      if (mode === 'case') goPrevCase();
+    }
+  }, { passive: false });
+
+  // Touch swipe
+  let tx = 0, ty = 0;
+  window.addEventListener('touchstart', (e) => {
+    if (modalOpen || e.touches.length !== 1) return;
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (modalOpen || busy || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 40 && Math.abs(dy) < 40) return;
+
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      if (dy < -40) {
+        if (mode === 'hero') toCase(0);
+        else goNextCase();
+      } else if (dy > 40 && mode === 'case') {
+        goPrevCase();
+      }
+    } else if (mode === 'case') {
+      if (dx < -40) goNextCase();
+      else if (dx > 40) goPrevCase();
+    }
+  }, { passive: true });
+
+  // Keyboard
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOpen) {
+      closeModals();
+      return;
+    }
+    if (modalOpen || busy) return;
+
+    if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)) {
+      e.preventDefault();
+      if (mode === 'hero') toCase(0);
+      else goNextCase();
+    } else if (e.key === 'ArrowRight' && mode === 'case') {
+      e.preventDefault();
+      goNextCase();
+    } else if (['ArrowUp', 'PageUp'].includes(e.key) && mode === 'case') {
+      e.preventDefault();
+      goPrevCase();
+    } else if (e.key === 'ArrowLeft' && mode === 'case') {
+      e.preventDefault();
+      goPrevCase();
+    }
+  });
+
+  // Resize
+  window.addEventListener('resize', () => {
+    frame.classList.remove('glide');
+    place(mode);
+    if (mode === 'hero' && !busy && document.documentElement.dataset.in) {
+      [wm, mWm, scriptEl, mScript, badge, mBadge].forEach((el) => {
+        el.classList.remove('pre');
+        el.style.opacity = '';
+        el.style.visibility = '';
+      });
+    }
+  });
+
+  /* =====================================================================
+   * 9. BOOTSTRAP
+   * ===================================================================== */
+  hydrateConfig();
+  fillCase(0);
+  updateNavHighlight();
+  place('hero');
+
+  const plateReady = new Promise((resolve) => {
+    if (plate.complete) return resolve();
+    plate.addEventListener('load', resolve, { once: true });
+    plate.addEventListener('error', resolve, { once: true });
+  });
+
+  const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+
+  Promise.race([
+    Promise.all([fontsReady, plateReady]),
+    new Promise((resolve) => setTimeout(resolve, 2500))
+  ]).then(() => requestAnimationFrame(runEntrance));
+
+  // Hard 4s failsafe
+  setTimeout(runEntrance, 4000);
+})();
+</script>
+</body>
+</html>
